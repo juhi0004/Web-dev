@@ -9,19 +9,21 @@
     <div class="card col-6 offset-3 show-card listing-card">
     <img src="<%= listing.image.url %>" class="card-img-top show-img" alt="listing_image">
     <div class="card-body">
-    <p class="card-text"> <b><%= listing.title %></b></br>
-        <%= listing.description %> <br>
-        &#8377; <%= listing.price %><br>
-        <%= listing.location %><br>
-        <%= listing.country %><br>
+    <p class="card-text"> <b><%= listing.title %></b></br></p>
+    <p class="card-text">  <i>Owned By: <%= listing.owner ? listing.owner.username : "Owner not available" %></i></p> 
+    <p class="card-text"><%= listing.description %> <br></p> 
+    <p class="card-text">   &#8377; <%= listing.price %><br></p> 
+    <p class="card-text">   <%= listing.location %><br></p> 
+    <p class="card-text">  <%= listing.country %><br></p>  
 
-    </p>
+    
     
     </div>
     </div>
 
     <br>
     </div>
+    <% if(currUser && currUser._id.equals(listing.owner._id)){ %>
      <div class="btns">
         <a href="/listings/<%= listing._id %>/edit" class="btn btn-dark col-2 offset-3 edit-btn">Edit</a>
     
@@ -29,7 +31,7 @@
         <button class="btn btn-dark offset-5">Delete</button>
     </form>
     </div>
-
+    <% } %>
     <div class="col-8 offset-3">
     <h4>Leave a Review</h4>
 

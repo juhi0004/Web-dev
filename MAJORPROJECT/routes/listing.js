@@ -32,32 +32,25 @@ router.get("/new",isLoggedIn,(req,res)=>{
 //show route
 router.get("/:id", wrapAsync(async(req,res)=>{
     let {id}= req.params;
-    const listing= await Listing.findById(id).populate("reviews");
+    const listing= await Listing.findById(id).populate("reviews").populate("owner");
     if(!listing){
         req.flash("error","Listing your requested does not exist");
         return res.redirect("/listings");
     }
+    console.log(listing);
     res.render("listings/show.ejs",{listing});
 
 }));
 
 //create route
-router.post("/",validateListing, wrapAsync(async (req, res) => {
+router.post("/",validateListing, isLoggedIn,wrapAsync(async (req, res,next) => {
     
     
     const newListing = new Listing(req.body.listing);
-    // if(!newListing.description){
-    //     throw new ExpressError(400,"Description is missing");
-    // }
-    // if(!newListing.title){
-    //     throw new ExpressError(400,"Title is missing");
-    // }
-    // if(!newListing.location){
-    //     throw new ExpressError(400,"Location is missing");
-    // }
-    // if(!newListing.price){
-    //     throw new ExpressError(400,"Price is missing");
-    // }
+    newListing.owner=req.user._id;
+    if (!newListing.image.url || newListing.image.url.trim() === "") {
+    newListing.image.url = undefined;
+}
     await newListing.save();
     req.flash("success","New listing created!");
     res.redirect("/listings");
@@ -65,7 +58,9 @@ router.post("/",validateListing, wrapAsync(async (req, res) => {
 }));
 
 //edit route
-router.get("/:id/edit",validateListing,wrapAsync(async(req,res)=>{
+router.get("/:id/edit",
+    isLoggedIn,
+    validateListing,wrapAsync(async(req,res)=>{
     let {id}= req.params;
     const listing= await Listing.findById(id);
     if(!listing){
@@ -77,7 +72,7 @@ router.get("/:id/edit",validateListing,wrapAsync(async(req,res)=>{
 
 
 //update
-router.put("/:id",validateListing,wrapAsync(async(req,res)=>{
+router.put("/:id",isLoggedIn,validateListing,wrapAsync(async(req,res)=>{
     let {id}= req.params;
     await Listing.findByIdAndUpdate(id,{...req.body.listing});
     req.flash("success","Listing Updated");
@@ -86,7 +81,7 @@ router.put("/:id",validateListing,wrapAsync(async(req,res)=>{
 
 
 //delete route
-router.delete("/:id",wrapAsync(async(req,res)=>{
+router.delete("/:id",isLoggedIn,wrapAsync(async(req,res)=>{
     let {id} =req.params;
     console.log(id);
     let deletedListing= await Listing.findByIdAndDelete(id);

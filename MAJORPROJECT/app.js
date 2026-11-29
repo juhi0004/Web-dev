@@ -67,7 +67,7 @@ app.use(express.static(path.join(__dirname,"/public")));
 const sessionOptions={
     secret:"mysupersecretcode",
     resave:false,
-    saveUnitialized:false,
+    saveUninitialized:false,
     cookie:{ 
         expires:Date.now()+1000*60*24*3, //three days
         maxAge:1000*60*60*24*3,
@@ -90,6 +90,7 @@ passport.deserializeUser(User.deserializeUser()); //after logout
 app.use((req,res,next)=>{
     res.locals.success=req.flash("success");
      res.locals.error=req.flash("error");
+     res.locals.currUser=req.user;
     next();
 })
 
