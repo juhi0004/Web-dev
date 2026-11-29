@@ -10,7 +10,7 @@ module.exports.listingSchema=Joi.object({
         image: Joi.object({
             filename: Joi.string().allow("", null),
         url: Joi.string().allow("", null)
-        }).required(),
+        }).optional(),
         //mage:Joi.string().allow("",null)
     }).required(),
 });
