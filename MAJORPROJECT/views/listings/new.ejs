@@ -19,35 +19,35 @@
             <div class="invalid-feedback"> Please enter a description. </div>
         
         </div>
-        <div class="mb-3">
+        <!-- <div class="mb-3">
             <label for="image.url" class="form-label">Image</label>
             <input name="listing[image][url]" placeholder="enter image url" type="text" class="form-control">
 
-        </div>
+        </div> -->
          <div class="mb-3">
             <label for="image.url" class="form-label">Upload Image</label>
-            <input name="listing[image][url]" placeholder="enter image url" type="file" class="form-control">
+            <input name="listing[image]" placeholder="enter image url" type="file" class="form-control">
 
         </div>
         <div class="row">
             <div class="mb-3 col-4">
             <label for="price" class="form-label ">Price</label>
-            <input name="listing[price]" placeholder="1200" type="number" class="form-control" required>
-            <div class="invalid-feedback"> Please enter a valid price. </div>
+            <input name="listing[price]" placeholder="1200" type="number" min="0" class="form-control" required>
+            <div class="invalid-feedback"> Please enter a valid non-negative price. </div>
         
         </div>
         <div class="mb-3 col-8">
             <label for="country" class="form-label ">Country</label>
-            <input name="listing[country]" placeholder="India" type="text" class="form-control" required>
-            <div class="invalid-feedback"> Please enter a country. </div>
+            <input name="listing[country]" placeholder="India" type="text" pattern="^(?=.*[A-Za-z])[A-Za-z\s,.'-]+$" class="form-control" required>
+            <div class="invalid-feedback"> Please enter a valid country name (no numbers). </div>
         
         </div>
         </div>
         
         <div class="mb-3">
-            <label for="location" class="form-label invalid-feedback">Location</label>
-             <input name="listing[location]" placeholder="Jaipur,Rajasthan" type="text" class="form-control">
-             <div class="invalid-feedback"> Please enter a location. </div>
+            <label for="location" class="form-label">Location</label>
+             <input name="listing[location]" placeholder="Jaipur,Rajasthan" type="text" pattern="^(?=.*[A-Za-z])[A-Za-z\s,.'-]+$" class="form-control" required>
+             <div class="invalid-feedback"> Please enter a valid location/city (no numbers). </div>
         </div>
         <br>
         <button class="btn btn-dark add-btn">Add</button>

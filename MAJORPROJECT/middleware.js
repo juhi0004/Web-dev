@@ -59,10 +59,10 @@ module.exports.validateReview = (req, res, next) => {
 
 module.exports.isReviewAuthor=async(req,res,next)=>{
     let {id,reviewId}= req.params;
-    let listing= await Review.findById(reviewId);
-    if (!listing) {
-        req.flash("error", "Listing not found");
-        return res.redirect("/listings");
+    let review= await Review.findById(reviewId);
+    if (!review) {
+        req.flash("error", "Review not found");
+        return res.redirect(`/listings/${id}`);
     }
 
     if (!review.author || !review.author.equals(res.locals.currUser._id)) {

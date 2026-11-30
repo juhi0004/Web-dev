@@ -19,9 +19,21 @@ const listingSchema= new Schema({
         }
     },
     
-    price:Number,
-    location:String,
-    country:String,
+    price: {
+        type: Number,
+        required: true,
+        min: [0, "Price cannot be negative"],
+    },
+    location: {
+        type: String,
+        required: true,
+        match: [/^(?=.*[A-Za-z])[A-Za-z\s,.'-]+$/, "Location cannot contain numbers"],
+    },
+    country: {
+        type: String,
+        required: true,
+        match: [/^(?=.*[A-Za-z])[A-Za-z\s,.'-]+$/, "Country cannot contain numbers"],
+    },
     reviews:[
         {
             type:Schema.Types.ObjectId,

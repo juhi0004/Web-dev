@@ -40,7 +40,7 @@ module.exports.logout=(req,res,next)=>{
             if(err){
                 return next(err);
             }
-            req.flash("sucess","you are logged out now");
+            req.flash("success","you are logged out now");
             res.redirect("/listings");
         })
     };
