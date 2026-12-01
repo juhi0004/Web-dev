@@ -45,6 +45,21 @@ const listingSchema= new Schema({
         ref:"User",
 
     },
+    geometry:{
+        type:{
+            type:String,
+            enum:['Point'],
+            required:true
+        },
+        coordinates:{
+            type:[Number],
+            required:true
+        },
+    },
+    category:{
+        type:String,
+        enum:["Mountains","Arctic","Farms","Trending","Rooms","Iconic Cities","Castles","Amazing Pools","Camping","Farms"]
+    }
 });
 
 listingSchema.post("findOneAndDelete",async(listing)=>{
